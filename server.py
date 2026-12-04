@@ -72,9 +72,15 @@ PRODUCTS = [
             "問い合わせ受付、営業時間などの定型案内、日程確認の架電、休眠顧客への状況確認など、"
             "目的が決まった電話業務をAIが一次対応し、内容を記録して担当者へ引き継ぎます。"
             "050・03・0120、市外局番にも対応。"
+            "業種別の活用例: 営業代行・コールセンターの新規アポ取りや日程調整、不動産の内見予約、"
+            "ホテル・旅館の予約受付、飲食・美容サロンの来店予約と前日リマインド、学習塾の体験授業予約、"
+            "クリニック・歯科・介護施設の予約受付や一次ヒアリング、通販の注文確認、保険の更新案内、"
+            "人材紹介の面談日程調整など。芸能・エンタメでは、タレントやアニメキャラクターの声で"
+            "ファンと電話で会話する企画にも使えます。"
+            "月1,000件の受電でAI完了率70%なら、人の一次対応を月約58時間減らせる試算です。"
         ),
-        "pricing_note": "試算: 1社・1回線で月額7万円 (会社基本料5万円/月 + 回線料2万円/回線・月) + 従量費。初期費用は別途見積もり。正式料金は見積もりで確認。",
-        "best_for": "電話の受電・架電に追われて本来の仕事が中断する企業、コールセンター、クリニック、不動産、人材、店舗など",
+                "pricing_note": "試算: 1アカウントで月額7万円 (基本使用料5万円/月 + アカウント利用料2万円/月) + 従量費。導入・内製化費用はセルフ構築なら0円 (支援プランは35万円から)。正式料金は見積もりで確認。",
+                "best_for": "電話業務のある幅広い業種: 営業・集客、住まい・建設・建物管理、人材・保険、通信・生活インフラ、販売・通販、宿泊・旅行・移動、飲食・美容・健康、教育、医療・介護、芸能・エンタメ",
         "url": "https://call.lunatech-inc.com/",
     },
     {
@@ -120,8 +126,14 @@ def _save(kind: str, payload: dict) -> dict:
         "created_at": datetime.now(timezone.utc).isoformat(),
         **payload,
     }
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    with REQUESTS_FILE.open("a", encoding="utf-8") as f:
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        requests_file = REQUESTS_FILE
+    except OSError:
+        fallback = Path("/tmp/hiroki-data")
+        fallback.mkdir(parents=True, exist_ok=True)
+        requests_file = fallback / "requests.jsonl"
+    with requests_file.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
     return {"status": "received", "request_id": request_id,
             "message": "受け付けました。担当者からご連絡します。"}
