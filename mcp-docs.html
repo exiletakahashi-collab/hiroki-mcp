@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HIROKI Connector - API / MCP Documentation</title></head>
+<body>
+<h1>HIROKI Connector - API / MCP Documentation</h1>
+<p>HIROKI is a connector by Quihilari Co., Ltd., a sales agency in Kobe, Japan. It introduces products Quihilari promotes as a sales agency - such as Luna Call (AI phone service) and Luna AIO (AI search optimisation) - and accepts consultation and appointment requests from businesses.</p>
+<h2>Endpoint</h2>
+<p>Transport: MCP over HTTP (Streamable HTTP). Endpoint: https://mcp.quihilari.com/mcp (deployed URL will be updated here). Server: FastMCP (Python).</p>
+<h2>Tools</h2>
+<ul>
+<li>get_company_info - Returns company information for Quihilari Co., Ltd.</li>
+<li>get_services - Returns HIROKI's services: outsourced sales / appointment generation, cost optimisation, staffing.</li>
+<li>get_products - Lists products HIROKI promotes: Luna Call, Luna AIO, Luna AI.</li>
+<li>get_product_detail - Input: product_id (luna_call / luna_aio / luna_ai). Returns details and pricing notes.</li>
+<li>create_appointment_request - Inputs: product_id, company_name, contact_name, email, message, optional phone. Creates a consultation / appointment request.</li>
+<li>create_consultation_request - Inputs: company_name, contact_name, email, message, optional monthly_appointment_target, current_sales_staff. Creates a consultation request for the sales agency service.</li>
+</ul>
+<h2>Access requirements</h2>
+<p>No account is required to view product information. Submitting a request requires a business email address. Services are offered to businesses in Japan; an initial consultation and a service agreement are required before paid services begin.</p>
+<h2>Data handling</h2>
+<p>Appointment and consultation requests contain contact details. They are used only to respond to the request.</p>
+<p>Quihilari Co., Ltd. - https://www.quihilari.com/</p>
+</body></html>
